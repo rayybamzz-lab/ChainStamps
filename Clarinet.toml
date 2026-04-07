@@ -7,31 +7,22 @@ cache_dir = './.cache'
 requirements = []
 [contracts.hash-registry]
 path = 'contracts/hash-registry.clar'
-clarity_version = 4
-epoch = 'latest'
+clarity_version = 3
+epoch = 3.0
 
 [contracts.stamp-registry]
 path = 'contracts/stamp-registry.clar'
-clarity_version = 4
-epoch = 'latest'
+clarity_version = 3
+epoch = 3.0
 
 [contracts.tag-registry]
 path = 'contracts/tag-registry.clar'
-clarity_version = 4
-epoch = 'latest'
+clarity_version = 3
+epoch = 3.0
 [repl.analysis]
-passes = [
-    'call_checker',
-    'check_checker',
-]
+# Using default analysis passes
 
 [repl.analysis.lints]
-
-[repl.analysis.check_checker]
-strict = false
-trusted_sender = false
-trusted_caller = false
-callee_filter = false
 
 [repl.remote_data]
 enabled = false
