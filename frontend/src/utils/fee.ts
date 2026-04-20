@@ -10,6 +10,9 @@ export const BASE_FEE = 0.001;
  */
 export const FEE_PER_BYTE = 0.00005;
 
+/** Number of microSTX in one STX. Used for fee conversions. */
+const MICROSTX_PER_STX = 1_000_000;
+
 /**
  * Calculates the estimated transaction fee based on payload size.
  * 
@@ -30,7 +33,7 @@ export function estimateFee(payload: number | string): number {
  * @returns {number} Amount in microSTX (uSTX)
  */
 export function stxToMicroStx(stx: number): number {
-    return Math.round(stx * 1_000_000);
+    return Math.round(stx * MICROSTX_PER_STX);
 }
 
 /**
@@ -41,11 +44,9 @@ export function stxToMicroStx(stx: number): number {
  * @returns Amount in STX
  */
 export function microStxToStx(microStx: number): number {
-    return microStx / 1_000_000;
+    return microStx / MICROSTX_PER_STX;
 }
 
-/** Number of microSTX in one STX. Used for fee conversions. */
-const MICROSTX_PER_STX = 1_000_000;
 
 /**
  * Formats an STX amount with the currency symbol.
