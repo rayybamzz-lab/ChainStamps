@@ -24,7 +24,8 @@ export const UI = {
   TOAST_DURATION: 3000,
   HAPTIC_COOLDOWN: 200,
   RATE_LIMIT_COOLDOWN: 2000,
-  SKELETON_DELAY: 1200
+  SKELETON_DELAY: 1200,
+  SEARCH_DEBOUNCE_MS: 300
 };
 
 /** Number of microSTX in one STX. Used for fee conversions. */
