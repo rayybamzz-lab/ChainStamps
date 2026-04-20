@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { animate } from 'framer-motion';
 
+/** Default duration for number animations in seconds. */
+const ANIMATION_DURATION = 1.5;
+
 /**
  * Properties for the AnimatedNumber component.
  */
@@ -31,7 +34,7 @@ export function AnimatedNumber({ value, className, prefix = '', suffix = '', dec
         if (latestValueRef.current === value) return;
 
         const controls = animate(latestValueRef.current, value, {
-            duration: 1.5,
+            duration: ANIMATION_DURATION,
             ease: "easeOut",
             onUpdate: (latest: number) => {
                 latestValueRef.current = latest;
@@ -43,7 +46,7 @@ export function AnimatedNumber({ value, className, prefix = '', suffix = '', dec
     }, [value]);
 
     return (
-        <span 
+        <span
             className={className}
             aria-live="polite"
             aria-atomic="true"
