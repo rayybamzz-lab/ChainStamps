@@ -64,35 +64,38 @@ interface Registry extends SearchableItem {
   render: (query: string) => React.ReactNode;
 }
 
+const REGISTRY_CATEGORIES = ['Hash', 'Stamp', 'Tag'];
+const SUGGESTED_SEARCHES = ['SHA-256', 'Immutable', 'Identity', 'Security'];
+
 const App = () => {
   const { isConnected, isConnecting } = useWallet();
   const [lastUpdated] = useState(new Date().toLocaleTimeString());
   const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false);
 
   const INITIAL_REGISTRIES: Registry[] = useMemo(() => [
-    { 
-      id: 'hash', 
-      name: 'Hash Registry', 
+    {
+      id: 'hash',
+      name: 'Hash Registry',
       category: 'Hash',
       description: 'Store and verify SHA-256 hashes for files and data',
       tags: ['security', 'verification', 'hashes'],
-      render: (query) => <HashRegistry searchQuery={query} /> 
+      render: (query) => <HashRegistry searchQuery={query} />
     },
-    { 
-      id: 'stamp', 
-      name: 'Stamp Registry', 
+    {
+      id: 'stamp',
+      name: 'Stamp Registry',
       category: 'Stamp',
       description: 'Permanent on-chain text stamps and messages',
       tags: ['timestamp', 'content', 'identity'],
-      render: (query) => <StampRegistry searchQuery={query} /> 
+      render: (query) => <StampRegistry searchQuery={query} />
     },
-    { 
-      id: 'tag', 
-      name: 'Tag Registry', 
+    {
+      id: 'tag',
+      name: 'Tag Registry',
       category: 'Tag',
       description: 'Key-value metadata storage for on-chain identity',
       tags: ['metadata', 'tags', 'identity'],
-      render: (query) => <TagRegistry searchQuery={query} /> 
+      render: (query) => <TagRegistry searchQuery={query} />
     },
   ], []);
 
@@ -105,7 +108,7 @@ const App = () => {
         e.preventDefault();
         document.querySelector<HTMLInputElement>('.search-input')?.focus();
       }
-      
+
       // Registry navigation shortcuts (Alt + 1/2/3)
       if (e.altKey) {
         if (e.key === '1') {
@@ -203,7 +206,7 @@ const App = () => {
                       </span>
                       {(searchQuery || selectedCategories.length > 0) && (
                         <span className="flex items-center justify-center bg-primary/20 text-primary text-[10px] font-bold h-4 px-1.5 rounded-full animate-in fade-in zoom-in">
-                          { (searchQuery ? 1 : 0) + selectedCategories.length} filter{(searchQuery ? 1 : 0) + selectedCategories.length > 1 ? 's' : ''} active
+                          {(searchQuery ? 1 : 0) + selectedCategories.length} filter{(searchQuery ? 1 : 0) + selectedCategories.length > 1 ? 's' : ''} active
                         </span>
                       )}
                     </div>
@@ -244,7 +247,7 @@ const App = () => {
                       <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-bold">Categories:</span>
                     </div>
                     <AnimatePresence mode="popLayout">
-                      {['Hash', 'Stamp', 'Tag'].map(suggestion => {
+                      {REGISTRY_CATEGORIES.map(suggestion => {
                         const isSelected = selectedCategories.includes(suggestion);
                         return (
                           <motion.button
@@ -277,7 +280,7 @@ const App = () => {
                     <div className="flex items-center gap-2 mr-2">
                       <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-bold">Suggested:</span>
                     </div>
-                    {['SHA-256', 'Immutable', 'Identity', 'Security'].map(tag => (
+                    {SUGGESTED_SEARCHES.map(tag => (
                       <button
                         key={tag}
                         type="button"
@@ -303,7 +306,7 @@ const App = () => {
                     <div>
                       <h4 className="text-xs uppercase tracking-widest font-bold text-muted-foreground mb-4">Categories</h4>
                       <div className="flex flex-wrap gap-2">
-                        {['Hash', 'Stamp', 'Tag'].map(suggestion => (
+                        {REGISTRY_CATEGORIES.map(suggestion => (
                           <button
                             key={suggestion}
                             type="button"
@@ -322,7 +325,7 @@ const App = () => {
                     <div>
                       <h4 className="text-xs uppercase tracking-widest font-bold text-muted-foreground mb-4">Suggested Searches</h4>
                       <div className="flex flex-wrap gap-2">
-                        {['SHA-256', 'Immutable', 'Identity', 'Security'].map(tag => (
+                        {SUGGESTED_SEARCHES.map(tag => (
                           <button
                             key={tag}
                             type="button"
@@ -337,8 +340,8 @@ const App = () => {
                         ))}
                       </div>
                     </div>
-                    <Button 
-                      className="w-full mt-4" 
+                    <Button
+                      className="w-full mt-4"
                       onClick={() => {
                         setSearchQuery('');
                         setSelectedCategories([]);
@@ -363,10 +366,10 @@ const App = () => {
               >
                 {filteredItems.length > 0 ? (
                   filteredItems.map((reg, index) => (
-                    <RegistryItem 
-                      key={reg.id} 
-                      component={reg.render(searchQuery)} 
-                      index={index} 
+                    <RegistryItem
+                      key={reg.id}
+                      component={reg.render(searchQuery)}
+                      index={index}
                     />
                   ))
                 ) : (
