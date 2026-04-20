@@ -28,6 +28,23 @@ export const UI = {
   SEARCH_DEBOUNCE_MS: 300
 };
 
+/** WalletConnect configuration. */
+export const WC_CONFIG = {
+  METADATA: {
+    name: 'ChainStamp',
+    description: 'Immutable timestamping on Bitcoin via Stacks',
+    baseUrl: 'https://chainstamp.app',
+    logoPath: '/logo.svg'
+  },
+  REQUIRED_NAMESPACES: {
+    stacks: {
+      chains: ['stacks:1'],
+      methods: ['stx_getAddresses', 'stx_signTransaction', 'stx_callContract', 'stx_transferStx'],
+      events: [],
+    },
+  }
+};
+
 /** Number of microSTX in one STX. Used for fee conversions. */
 export const MICROSTX_PER_STX = 1_000_000;
 
