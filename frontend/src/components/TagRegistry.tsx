@@ -20,12 +20,10 @@ import { HighlightText } from './ui/HighlightText';
 import { TransactionStepper } from './ui/TransactionStepper';
 import { cvToHex, stringUtf8CV } from '@stacks/transactions';
 import { useOnChainFees } from '../hooks/useOnChainFees';
+import { ANIMATIONS } from '../config/constants';
 
 /** Shake animation variant for form validation errors. */
-const SHAKE_ANIMATION = {
-  x: [0, -10, 10, -10, 10, 0],
-  transition: { duration: 0.4 }
-};
+const SHAKE_ANIMATION = ANIMATIONS.SHAKE;
 
 /** Rate limit interval for tag submission in milliseconds. */
 const RATE_LIMIT_INTERVAL = 2000;
@@ -164,7 +162,7 @@ export const TagRegistry = memo(({ searchQuery = '' }: { searchQuery?: string })
               <Share2 size={16} strokeWidth={1.5} />
             </Button>
           </Tooltip>
-          <Tooltip 
+          <Tooltip
             content={
               <div className="flex flex-col gap-1 p-1">
                 <div className="flex-between gap-4">
@@ -233,7 +231,7 @@ export const TagRegistry = memo(({ searchQuery = '' }: { searchQuery?: string })
             onKeyDown={handleKeyDown}
             maxLength={MAX_KEY_LENGTH}
             className={twMerge(
-              "input font-mono transition-all duration-200", 
+              "input font-mono transition-all duration-200",
               isSubmitting && "opacity-50",
               key.length > 0 && isKeyValid && "border-success/30 bg-success/5",
               key.length > 0 && !isKeyValid && "border-destructive/30 bg-destructive/5"
@@ -283,7 +281,7 @@ export const TagRegistry = memo(({ searchQuery = '' }: { searchQuery?: string })
             maxLength={MAX_VALUE_LENGTH}
             rows={3}
             className={twMerge(
-              "textarea resize-none transition-all duration-200", 
+              "textarea resize-none transition-all duration-200",
               isSubmitting && "opacity-50",
               value.length > 0 && isValueValid && "border-success/30 bg-success/5",
               value.length > 256 && "border-destructive/30 bg-destructive/5"
@@ -305,7 +303,7 @@ export const TagRegistry = memo(({ searchQuery = '' }: { searchQuery?: string })
 
         {isSubmitting && (
           <div className="absolute inset-0 z-10 flex-center bg-background/20 backdrop-blur-[1px] rounded-2xl pointer-events-none">
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               className="px-4 py-2 bg-primary text-white text-xs font-bold rounded-full shadow-lg"
@@ -325,8 +323,8 @@ export const TagRegistry = memo(({ searchQuery = '' }: { searchQuery?: string })
         ariaBusy={isSubmitting}
       />
 
-      <RecentActivity 
-        activities={history.filter(a => a.type === 'tag')} 
+      <RecentActivity
+        activities={history.filter(a => a.type === 'tag')}
         className="mt-6 pt-6 border-t border-white/5"
       />
 
