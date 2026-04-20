@@ -12,4 +12,4 @@ deployment_fee_rate = 10
 # Enter your seed phrase and a password, then paste the encrypted mnemonic here.
 #
 # Otherwise, use the mnemonic field below:
-mnemonic = "usage upon hawk topic waste mobile stairs daughter hobby weekend answer illness"
+mnemonic = "<YOUR PRIVATE MAINNET MNEMONIC HERE>"
