@@ -5,6 +5,9 @@ import { twMerge } from 'tailwind-merge';
 import { useToast } from '../../context/ToastContext';
 import { triggerHaptic } from '../../utils/haptics';
 
+/** Duration in milliseconds before the copy indicator resets. */
+const COPY_TIMEOUT_DURATION = 2000;
+
 /**
  * Properties for the CopyButton component.
  */
@@ -38,7 +41,7 @@ export const CopyButton = ({ value, className, size = 14 }: CopyButtonProps) => 
                 transition: { duration: 0.2 }
             });
             addToast('Copied to clipboard', 'success');
-            const timeoutId = setTimeout(() => setCopied(false), 2000);
+            const timeoutId = setTimeout(() => setCopied(false), COPY_TIMEOUT_DURATION);
             return () => clearTimeout(timeoutId);
         } catch (err) {
             console.error('Failed to copy text: ', err);
