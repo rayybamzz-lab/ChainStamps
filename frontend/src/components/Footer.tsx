@@ -4,8 +4,16 @@ import { memo } from 'react';
 
 /** Animation variants for social link hover effects. */
 const SOCIAL_LINK_ANIMATION = {
-    hover: { scale: 1.1, y: -2 },
-    tap: { scale: 0.9 },
+  hover: { scale: 1.1, y: -2 },
+  hover: { scale: 1.1, y: -2 },
+  tap: { scale: 0.9 },
+};
+
+/** Centralized URLs for social and external links. */
+const SOCIAL_LINKS = {
+  GITHUB: "https://github.com/rayybamzz-lab/ChainStamps",
+  TWITTER: "https://twitter.com",
+  EXPLORER: "https://explorer.stacks.co/address/SP5K2RHMSBH4PAP4PGX77MCVNK1ZEED07CWX9TJT?chain=mainnet"
 };
 
 /**
@@ -76,7 +84,7 @@ export const Footer = memo(() => {
           <motion.a
             whileHover={SOCIAL_LINK_ANIMATION.hover}
             whileTap={SOCIAL_LINK_ANIMATION.tap}
-            href="https://github.com/AdekunleBamz/ChainStamps"
+            href={SOCIAL_LINKS.GITHUB}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="View ChainStamps source code on GitHub"
@@ -87,7 +95,7 @@ export const Footer = memo(() => {
           <motion.a
             whileHover={SOCIAL_LINK_ANIMATION.hover}
             whileTap={SOCIAL_LINK_ANIMATION.tap}
-            href="https://twitter.com"
+            href={SOCIAL_LINKS.TWITTER}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Follow ChainStamps on X (formerly Twitter)"
@@ -98,7 +106,7 @@ export const Footer = memo(() => {
           <motion.a
             whileHover={SOCIAL_LINK_ANIMATION.hover}
             whileTap={SOCIAL_LINK_ANIMATION.tap}
-            href="https://explorer.stacks.co/address/SP5K2RHMSBH4PAP4PGX77MCVNK1ZEED07CWX9TJT?chain=mainnet"
+            href={SOCIAL_LINKS.EXPLORER}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="View ChainStamps contract on Stacks Explorer"
