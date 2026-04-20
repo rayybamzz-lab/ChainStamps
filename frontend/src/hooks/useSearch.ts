@@ -8,6 +8,8 @@ export interface SearchableItem {
   tags?: string[];
 }
 
+export const SEARCH_DEBOUNCE_DELAY = 300;
+
 /**
  * Custom hook for performing client-side searching and filtering of items.
  * Supports URL synchronization, deferred updates for performance, and category filtering.
@@ -37,7 +39,7 @@ export const useSearch = <T extends SearchableItem>(items: T[]) => {
         const newUrl = `${window.location.pathname}${newSearch ? `?${newSearch}` : ''}`;
         window.history.replaceState({}, '', newUrl);
       }
-    }, 300);
+    }, SEARCH_DEBOUNCE_DELAY);
 
     return () => clearTimeout(timeoutId);
   }, [searchQuery, selectedCategories]);
