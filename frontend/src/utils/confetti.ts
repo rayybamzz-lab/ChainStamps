@@ -9,6 +9,10 @@ const SUCCESS_COLORS = ['#6366f1', '#a855f7', '#22c55e'];
 /** Default confetti duration in milliseconds. */
 const CONFETTI_DURATION = 3 * 1000;
 
+/** Default physics parameters for confetti animations. */
+const CONFETTI_DEFAULTS = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+
 /**
  * Triggers a side-burst confetti effect that lasts for 3 seconds.
  * Creates a celebratory animation from both sides of the screen.
@@ -16,7 +20,6 @@ const CONFETTI_DURATION = 3 * 1000;
  */
 export const triggerConfetti = (): void => {
     const animationEnd = Date.now() + CONFETTI_DURATION;
-    const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
 
     const randomInRange = (min: number, max: number) => Math.random() * (max - min) + min;
 
@@ -30,13 +33,13 @@ export const triggerConfetti = (): void => {
         const particleCount = 50 * (timeLeft / CONFETTI_DURATION);
         // since particles fall down, start a bit higher than random
         confetti({
-            ...defaults,
+            ...CONFETTI_DEFAULTS,
             particleCount,
             origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 },
             colors: CONFETTI_COLORS
         });
         confetti({
-            ...defaults,
+            ...CONFETTI_DEFAULTS,
             particleCount,
             origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 },
             colors: CONFETTI_COLORS
