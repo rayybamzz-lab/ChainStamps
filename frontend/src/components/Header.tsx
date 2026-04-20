@@ -7,9 +7,10 @@ import { Button } from './ui/Button';
 import { Tooltip } from './ui/Tooltip';
 import { CopyButton } from './ui/CopyButton';
 import { AnimatedNumber } from './ui/AnimatedNumber';
+import { STACKS_API_URL } from '../config/contracts';
 
 /** Stacks mainnet info API endpoint for fetching block height. */
-const STACKS_INFO_API = 'https://api.mainnet.hiro.so/v2/info';
+const STACKS_INFO_API = `${STACKS_API_URL}/v2/info`;
 
 /** Interval in milliseconds for refreshing block height data. */
 const FETCH_INTERVAL = 30000;
@@ -37,7 +38,7 @@ export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const ticking = useRef(false);
-  
+
   useEffect(() => {
     const updateScroll = () => {
       const scrollY = window.scrollY;
@@ -88,15 +89,15 @@ export const Header = () => {
 
   useEffect(() => {
     if (!isMenuOpen) return;
-    
+
     const handleTabKey = (e: KeyboardEvent) => {
       if (e.key !== 'Tab') return;
-      
+
       const focusableElements = navRef.current?.querySelectorAll(
         'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
       );
       if (!focusableElements || focusableElements.length === 0) return;
-      
+
       const firstElement = focusableElements[0] as HTMLElement;
       const lastElement = focusableElements[focusableElements.length - 1] as HTMLElement;
 
@@ -119,7 +120,7 @@ export const Header = () => {
       }
       handleTabKey(event);
     };
-    
+
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isMenuOpen]);
@@ -140,11 +141,11 @@ export const Header = () => {
     const handleGlobalClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
       const link = target.closest('a');
-      
+
       if (link && link.hash && link.origin === window.location.origin) {
         const id = link.hash.slice(1);
         const element = document.getElementById(id);
-        
+
         if (element) {
           // If the element isn't focusable, make it so temporarily
           if (!element.hasAttribute('tabindex')) {
@@ -171,25 +172,25 @@ export const Header = () => {
           <a className="logo flex items-center gap-3 transition-transform hover:scale-[1.02]" href="#top" aria-label="ChainStamps - Back to top" rel="home">
             <div className="relative h-8 w-8 flex-center overflow-hidden rounded-xl bg-primary/10 border border-primary/20 shadow-inner">
               <svg viewBox="0 0 32 32" className="h-5 w-5 fill-primary" aria-hidden="true">
-                <path d="M16 4L6 9v14l10 5 10-5V9L16 4zm8 17.5l-8 4-8-4V10.5l8-4 8 4v11z"/>
-                <path d="M16 11l-4 2v6l4 2 4-2v-6l-4-2zm2 7.1l-2 1-2-1v-2.2l2-1 2 1v2.2z"/>
+                <path d="M16 4L6 9v14l10 5 10-5V9L16 4zm8 17.5l-8 4-8-4V10.5l8-4 8 4v11z" />
+                <path d="M16 11l-4 2v6l4 2 4-2v-6l-4-2zm2 7.1l-2 1-2-1v-2.2l2-1 2 1v2.2z" />
               </svg>
               <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent pointer-events-none" />
             </div>
             <span className="logo-text text-xl font-bold bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent">ChainStamps</span>
           </a>
 
-                  <button
-                    type="button"
-                    className="mobile-menu-toggle"
-                    onClick={() => setIsMenuOpen(!isMenuOpen)}
-                    aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-                    aria-expanded={isMenuOpen}
-                    aria-haspopup="true"
-                    aria-controls="primary-navigation"
-                  >
-                    {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-                  </button>
+          <button
+            type="button"
+            className="mobile-menu-toggle"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isMenuOpen}
+            aria-haspopup="true"
+            aria-controls="primary-navigation"
+          >
+            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
 
           <nav
             id="primary-navigation"
@@ -231,28 +232,28 @@ export const Header = () => {
                 </Tooltip>
               </li>
               <li>
-                <a 
-                  href="#hash" 
-                  className="transition-base" 
-                  onClick={() => setIsMenuOpen(false)} 
+                <a
+                  href="#hash"
+                  className="transition-base"
+                  onClick={() => setIsMenuOpen(false)}
                   aria-label="Navigate to Hash Registry section"
                   aria-current={activeHash === '#hash' ? 'page' : undefined}
                 >Hash</a>
               </li>
               <li>
-                <a 
-                  href="#stamp" 
-                  className="transition-base" 
-                  onClick={() => setIsMenuOpen(false)} 
+                <a
+                  href="#stamp"
+                  className="transition-base"
+                  onClick={() => setIsMenuOpen(false)}
                   aria-label="Navigate to Stamp Registry section"
                   aria-current={activeHash === '#stamp' ? 'page' : undefined}
                 >Stamp</a>
               </li>
               <li>
-                <a 
-                  href="#tag" 
-                  className="transition-base" 
-                  onClick={() => setIsMenuOpen(false)} 
+                <a
+                  href="#tag"
+                  className="transition-base"
+                  onClick={() => setIsMenuOpen(false)}
                   aria-label="Navigate to Tag Registry section"
                   aria-current={activeHash === '#tag' ? 'page' : undefined}
                 >Tag</a>
@@ -261,12 +262,12 @@ export const Header = () => {
           </nav>
 
           <div className="wallet-section">
-            <div 
+            <div
               className={twMerge(
                 "status-pulse",
                 isConnected ? "connected" : isConnecting ? "connecting" : "disconnected"
-              )} 
-              style={{ marginRight: '12px' }} 
+              )}
+              style={{ marginRight: '12px' }}
               role="status"
               aria-live="polite"
               aria-label={`Wallet connection status: ${isConnected ? "Connected" : isConnecting ? "Connecting" : "Disconnected"}`}
@@ -281,28 +282,28 @@ export const Header = () => {
                   </Tooltip>
                   <CopyButton value={userAddress || ''} size={14} className="h-8 w-8" />
                 </div>
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    className="disconnect-btn rounded-xl"
-                    onClick={disconnect}
-                    title="Disconnect Wallet"
-                    aria-label="Disconnect Stacks Wallet"
-                  >
-                    <LogOut size={16} strokeWidth={1.5} />
-                  </Button>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="disconnect-btn rounded-xl"
+                  onClick={disconnect}
+                  title="Disconnect Wallet"
+                  aria-label="Disconnect Stacks Wallet"
+                >
+                  <LogOut size={16} strokeWidth={1.5} />
+                </Button>
               </div>
             ) : (
-                  <Button
-                    variant="primary"
-                    size="md"
-                    className="connect-btn flex-center"
-                    onClick={connect}
-                    disabled={isConnecting}
-                    aria-busy={isConnecting}
-                    aria-haspopup="dialog"
-                    aria-label={isConnecting ? "Connecting to wallet" : "Connect Stacks wallet"}
-                  >
+              <Button
+                variant="primary"
+                size="md"
+                className="connect-btn flex-center"
+                onClick={connect}
+                disabled={isConnecting}
+                aria-busy={isConnecting}
+                aria-haspopup="dialog"
+                aria-label={isConnecting ? "Connecting to wallet" : "Connect Stacks wallet"}
+              >
                 {isConnecting ? (
                   <>
                     <Loader2 size={18} className="spinning mr-2" strokeWidth={1.5} />
