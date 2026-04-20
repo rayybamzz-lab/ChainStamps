@@ -1,4 +1,12 @@
 /** Haptic feedback type definitions for consistent tactile interactions. */
+export const HAPTIC_PATTERNS = {
+    light: 10,
+    medium: 20,
+    heavy: 50,
+    success: [10, 30, 10],
+    error: [50, 50, 50]
+};
+
 export type HapticType = 'light' | 'medium' | 'heavy' | 'error' | 'success';
 
 /**
@@ -11,22 +19,22 @@ export const triggerHaptic = (type: HapticType): void => {
     if (typeof window !== 'undefined' && 'vibrate' in navigator) {
         switch (type) {
             case 'light':
-                navigator.vibrate(10);
+                navigator.vibrate(HAPTIC_PATTERNS.light);
                 break;
             case 'medium':
-                navigator.vibrate(20);
+                navigator.vibrate(HAPTIC_PATTERNS.medium);
                 break;
             case 'heavy':
-                navigator.vibrate(50);
+                navigator.vibrate(HAPTIC_PATTERNS.heavy);
                 break;
             case 'success':
-                navigator.vibrate([10, 30, 10]);
+                navigator.vibrate(HAPTIC_PATTERNS.success);
                 break;
             case 'error':
-                navigator.vibrate([50, 50, 50]);
+                navigator.vibrate(HAPTIC_PATTERNS.error);
                 break;
             default:
-                navigator.vibrate(10);
+                navigator.vibrate(HAPTIC_PATTERNS.light);
         }
     }
 };
