@@ -1,5 +1,9 @@
 import { useState, useCallback } from 'react';
 
+/** Algorithm used for hashing files. */
+export const HASH_ALGORITHM = 'SHA-256';
+
+
 /**
  * Extracts a user-friendly error message from an unknown error.
  * 
@@ -28,7 +32,7 @@ export const useHashing = () => {
     setError(null);
     try {
       const buffer = await file.arrayBuffer();
-      const hashBuffer = await crypto.subtle.digest('SHA-256', buffer);
+      const hashBuffer = await crypto.subtle.digest(HASH_ALGORITHM, buffer);
       const hashArray = Array.from(new Uint8Array(hashBuffer));
       const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
       setHash(hashHex);
