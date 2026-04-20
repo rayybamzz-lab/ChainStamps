@@ -27,6 +27,9 @@ export const UI = {
   SKELETON_DELAY: 1200
 };
 
+/** Number of microSTX in one STX. Used for fee conversions. */
+export const MICROSTX_PER_STX = 1_000_000;
+
 /** Maximum retries for failed blockchain API calls. */
 export const MAX_API_RETRIES = 3;
 

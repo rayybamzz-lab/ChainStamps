@@ -4,8 +4,7 @@ import {
   DEFAULT_CONTRACT_NAMES,
   DEFAULT_NETWORK,
 } from '@bamzzstudio/chainstamps-sdk';
-
-const MICROSTX_PER_STX = 1_000_000;
+import { MICROSTX_PER_STX } from './constants';
 
 const microStxToStx = (microStx: bigint): number => Number(microStx) / MICROSTX_PER_STX;
 
