@@ -1,4 +1,5 @@
 import { useState, useMemo, useDeferredValue, useEffect } from 'react';
+import { UI } from '../config/constants';
 
 export interface SearchableItem {
   id: string;
@@ -29,15 +30,15 @@ export const useSearch = <T extends SearchableItem>(items: T[]) => {
       const params = new URLSearchParams();
       if (searchQuery) params.set('q', searchQuery);
       if (selectedCategories.length > 0) params.set('c', selectedCategories.join(','));
-      
+
       const newSearch = params.toString();
       const currentSearch = window.location.search.replace('?', '');
-      
+
       if (newSearch !== currentSearch) {
         const newUrl = `${window.location.pathname}${newSearch ? `?${newSearch}` : ''}`;
         window.history.replaceState({}, '', newUrl);
       }
-    }, 300);
+    }, UI.SEARCH_DEBOUNCE_MS);
 
     return () => clearTimeout(timeoutId);
   }, [searchQuery, selectedCategories]);
@@ -65,9 +66,9 @@ export const useSearch = <T extends SearchableItem>(items: T[]) => {
   }, [items, deferredQuery, selectedCategories]);
 
   const toggleCategory = (category: string) => {
-    setSelectedCategories(prev => 
-      prev.includes(category) 
-        ? prev.filter(c => c !== category) 
+    setSelectedCategories(prev =>
+      prev.includes(category)
+        ? prev.filter(c => c !== category)
         : [...prev, category]
     );
   };
