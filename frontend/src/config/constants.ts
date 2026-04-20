@@ -45,6 +45,13 @@ export const WC_CONFIG = {
   }
 };
 
+/** Hash registry configuration. */
+export const HASH_CONFIG = {
+  ALGORITHM: 'SHA-256',
+  MAX_LENGTH: 64,
+  REGEX: /^[a-fA-F0-9]{64}$/
+};
+
 /** Number of microSTX in one STX. Used for fee conversions. */
 export const MICROSTX_PER_STX = 1_000_000;
 
