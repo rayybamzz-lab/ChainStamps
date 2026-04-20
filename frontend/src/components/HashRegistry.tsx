@@ -18,7 +18,7 @@ import { HighlightText } from './ui/HighlightText';
 import { TransactionStepper } from './ui/TransactionStepper';
 import { useContractCall } from '../hooks/useContractCall';
 import { useToast } from '../context/ToastContext';
-import { ANIMATIONS } from '../config/constants';
+import { ANIMATIONS, HASH_CONFIG } from '../config/constants';
 import { bufferCV, cvToHex, stringUtf8CV } from '@stacks/transactions';
 import { useOnChainFees } from '../hooks/useOnChainFees';
 
@@ -56,17 +56,17 @@ export const HashRegistry = memo(({ searchQuery = '' }: { searchQuery?: string }
   const storeHash = async () => {
     const now = Date.now();
     if (now - lastSubmitTime < RATE_LIMIT_INTERVAL) return;
-    
+
     if (!hash || !isConnected || !userAddress) {
       if (!hash) {
-        addToast('Please enter a SHA-256 hash to register.', 'warning');
+        addToast(`Please enter a ${HASH_CONFIG.ALGORITHM} hash to register.`, 'warning');
         shake();
       }
       return;
     }
 
-    if (!/^[a-fA-F0-9]{64}$/.test(hash)) {
-      addToast('Invalid SHA-256 hash format.', 'error');
+    if (!HASH_CONFIG.REGEX.test(hash)) {
+      addToast(`Invalid ${HASH_CONFIG.ALGORITHM} hash format.`, 'error');
       shake();
       return;
     }
@@ -102,7 +102,7 @@ export const HashRegistry = memo(({ searchQuery = '' }: { searchQuery?: string }
 
     try {
       const arrayBuffer = await file.arrayBuffer();
-      const hashBuffer = await crypto.subtle.digest('SHA-256', arrayBuffer);
+      const hashBuffer = await crypto.subtle.digest(HASH_CONFIG.ALGORITHM, arrayBuffer);
       const hashArray = Array.from(new Uint8Array(hashBuffer));
       const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
       setHash(hashHex);
@@ -129,7 +129,7 @@ export const HashRegistry = memo(({ searchQuery = '' }: { searchQuery?: string }
     animate: { opacity: 1, y: 0, transition: { duration: 0.5 } },
   };
 
-  const isHashValid = /^[a-fA-F0-9]{64}$/.test(hash);
+  const isHashValid = HASH_CONFIG.REGEX.test(hash);
 
   return (
     <motion.section
@@ -183,7 +183,7 @@ export const HashRegistry = memo(({ searchQuery = '' }: { searchQuery?: string }
               <Share2 size={16} strokeWidth={1.5} />
             </Button>
           </Tooltip>
-          <Tooltip 
+          <Tooltip
             content={
               <div className="flex flex-col gap-1 p-1">
                 <div className="flex-between gap-4">
@@ -216,8 +216,8 @@ export const HashRegistry = memo(({ searchQuery = '' }: { searchQuery?: string }
         <div className="form-group mb-6">
           <div className="flex flex-between items-center mb-2">
             <div className="flex items-center gap-1.5 text-[10px] text-muted-foreground uppercase font-bold">
-              <label>SHA-256 Hash</label>
-              <Tooltip content="A 64-character hexadecimal string representing a SHA-256 hash.">
+              <label>{HASH_CONFIG.ALGORITHM} Hash</label>
+              <Tooltip content={`A ${HASH_CONFIG.MAX_LENGTH}-character hexadecimal string representing a ${HASH_CONFIG.ALGORITHM} hash.`}>
                 <div className="cursor-help opacity-40 hover:opacity-100 transition-opacity">
                   <HelpCircle size={10} />
                 </div>
@@ -254,7 +254,7 @@ export const HashRegistry = memo(({ searchQuery = '' }: { searchQuery?: string }
                 onKeyDown={handleKeyDown}
                 maxLength={64}
                 className={twMerge(
-                  "input font-mono transition-all duration-200", 
+                  "input font-mono transition-all duration-200",
                   isSubmitting && "opacity-50",
                   hash.length > 0 && isHashValid && "border-success/30 bg-success/5",
                   hash.length > 0 && !isHashValid && "border-destructive/30 bg-destructive/5"
@@ -283,7 +283,7 @@ export const HashRegistry = memo(({ searchQuery = '' }: { searchQuery?: string }
 
         {isSubmitting && (
           <div className="absolute inset-0 z-10 flex-center bg-background/20 backdrop-blur-[1px] rounded-2xl pointer-events-none">
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               className="px-4 py-2 bg-primary text-white text-xs font-bold rounded-full shadow-lg"
@@ -303,8 +303,8 @@ export const HashRegistry = memo(({ searchQuery = '' }: { searchQuery?: string }
         ariaBusy={isSubmitting}
       />
 
-      <RecentActivity 
-        activities={history.filter(a => a.type === 'hash')} 
+      <RecentActivity
+        activities={history.filter(a => a.type === 'hash')}
         className="mt-6 pt-6 border-t border-white/5"
       />
 
