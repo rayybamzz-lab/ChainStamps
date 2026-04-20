@@ -4,8 +4,7 @@ import {
   DEFAULT_CONTRACT_NAMES,
   DEFAULT_NETWORK,
 } from '@bamzzstudio/chainstamps-sdk';
-
-const MICROSTX_PER_STX = 1_000_000;
+import { MICROSTX_PER_STX } from './constants';
 
 const microStxToStx = (microStx: bigint): number => Number(microStx) / MICROSTX_PER_STX;
 
@@ -54,4 +53,4 @@ export const CONTRACTS: Record<string, RegistryConfig> = {
 };
 
 export const NETWORK = DEFAULT_NETWORK;
-export const STACKS_API_URL = "https://api.hiro.so";
+export const STACKS_API_URL = import.meta.env.VITE_STACKS_API_URL || "https://api.hiro.so";
