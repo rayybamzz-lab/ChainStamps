@@ -7,7 +7,10 @@ const PROJECT_ID = (import.meta.env.VITE_WALLETCONNECT_PROJECT_ID || '').trim();
 const DEBUG = import.meta.env.VITE_DEBUG === 'true';
 
 /** Timeout in milliseconds for stx_getAddresses request. */
-const ADDRESS_REQUEST_TIMEOUT = 15000;
+export const ADDRESS_REQUEST_TIMEOUT = 15000;
+
+/** Default Relay URL used for WalletConnect connection. */
+export const WALLETCONNECT_RELAY_URL = 'wss://relay.walletconnect.com';
 
 // Metadata for WalletConnect - icons array must be non-empty
 const metadata = {
@@ -71,7 +74,7 @@ export const initProvider = async (): Promise<UniversalProvider> => {
   provider = await UniversalProvider.init({
     projectId: PROJECT_ID,
     metadata,
-    relayUrl: 'wss://relay.walletconnect.com',
+    relayUrl: WALLETCONNECT_RELAY_URL,
   });
 
   // Listen for session disconnect
@@ -136,7 +139,7 @@ export const wcConnect = async (
         method: 'stx_getAddresses',
         params: {},
       }, STACKS_MAINNET),
-      new Promise<never>((_, reject) => 
+      new Promise<never>((_, reject) =>
         setTimeout(() => reject(new Error('stx_getAddresses timeout')), ADDRESS_REQUEST_TIMEOUT)
       ),
     ]);
@@ -144,16 +147,16 @@ export const wcConnect = async (
     if (DEBUG) console.log('📬 Address result:', addressResult);
 
     // Find STX address (prefer symbol === 'STX', fallback to first)
-    const stxEntry = addressResult.addresses?.find((a: StxAddress) => a.symbol === 'STX') 
+    const stxEntry = addressResult.addresses?.find((a: StxAddress) => a.symbol === 'STX')
       || addressResult.addresses?.[0];
-    
+
     if (stxEntry) {
       address = stxEntry.address;
       publicKey = stxEntry.publicKey;
     }
   } catch {
     if (DEBUG) console.warn('⚠️ stx_getAddresses failed/timeout, falling back to session accounts');
-    
+
     // Fallback: parse from session namespaces
     const accounts = session.namespaces?.stacks?.accounts || [];
     if (accounts.length > 0) {
