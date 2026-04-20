@@ -1,4 +1,5 @@
 import UniversalProvider from '@walletconnect/universal-provider';
+import { WC_CONFIG } from '../config/constants';
 
 /** WalletConnect project ID from environment variables. */
 const PROJECT_ID = (import.meta.env.VITE_WALLETCONNECT_PROJECT_ID || '').trim();
@@ -11,23 +12,16 @@ const ADDRESS_REQUEST_TIMEOUT = 15000;
 
 // Metadata for WalletConnect - icons array must be non-empty
 const metadata = {
-  name: 'ChainStamp',
-  description: 'Immutable timestamping on Bitcoin via Stacks',
-  url: typeof window !== 'undefined' ? window.location.origin : 'https://chainstamp.app',
-  icons: [typeof window !== 'undefined' ? new URL('/logo.svg', window.location.origin).toString() : 'https://chainstamp.app/logo.svg'],
+  ...WC_CONFIG.METADATA,
+  url: typeof window !== 'undefined' ? window.location.origin : WC_CONFIG.METADATA.baseUrl,
+  icons: [typeof window !== 'undefined' ? new URL(WC_CONFIG.METADATA.logoPath, window.location.origin).toString() : `${WC_CONFIG.METADATA.baseUrl}${WC_CONFIG.METADATA.logoPath}`],
 };
-
-// Stacks mainnet chain ID in CAIP format
-export const STACKS_MAINNET = 'stacks:1';
 
 // Required namespaces for Stacks
-const requiredNamespaces = {
-  stacks: {
-    chains: [STACKS_MAINNET],
-    methods: ['stx_getAddresses', 'stx_signTransaction', 'stx_callContract', 'stx_transferStx'],
-    events: [],
-  },
-};
+const requiredNamespaces = WC_CONFIG.REQUIRED_NAMESPACES;
+
+// Stacks mainnet chain ID in CAIP format
+export const STACKS_MAINNET = WC_CONFIG.REQUIRED_NAMESPACES.stacks.chains[0];
 
 let provider: UniversalProvider | null = null;
 let wcUri: string | null = null;
@@ -136,7 +130,7 @@ export const wcConnect = async (
         method: 'stx_getAddresses',
         params: {},
       }, STACKS_MAINNET),
-      new Promise<never>((_, reject) => 
+      new Promise<never>((_, reject) =>
         setTimeout(() => reject(new Error('stx_getAddresses timeout')), ADDRESS_REQUEST_TIMEOUT)
       ),
     ]);
@@ -144,16 +138,16 @@ export const wcConnect = async (
     if (DEBUG) console.log('📬 Address result:', addressResult);
 
     // Find STX address (prefer symbol === 'STX', fallback to first)
-    const stxEntry = addressResult.addresses?.find((a: StxAddress) => a.symbol === 'STX') 
+    const stxEntry = addressResult.addresses?.find((a: StxAddress) => a.symbol === 'STX')
       || addressResult.addresses?.[0];
-    
+
     if (stxEntry) {
       address = stxEntry.address;
       publicKey = stxEntry.publicKey;
     }
   } catch {
     if (DEBUG) console.warn('⚠️ stx_getAddresses failed/timeout, falling back to session accounts');
-    
+
     // Fallback: parse from session namespaces
     const accounts = session.namespaces?.stacks?.accounts || [];
     if (accounts.length > 0) {
