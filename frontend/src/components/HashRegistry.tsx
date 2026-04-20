@@ -28,6 +28,9 @@ const SHAKE_ANIMATION = ANIMATIONS.SHAKE;
 /** Rate limit interval for hash submission in milliseconds. */
 const RATE_LIMIT_INTERVAL = 2000;
 
+/** Regular expression for validating 64-character hexadecimal SHA-256 strings. */
+const SHA256_REGEX = /^[a-fA-F0-9]{64}$/;
+
 /**
  * HashRegistry component for storing and verifying SHA-256 hashes on the Stacks blockchain.
  */
@@ -56,7 +59,7 @@ export const HashRegistry = memo(({ searchQuery = '' }: { searchQuery?: string }
   const storeHash = async () => {
     const now = Date.now();
     if (now - lastSubmitTime < RATE_LIMIT_INTERVAL) return;
-    
+
     if (!hash || !isConnected || !userAddress) {
       if (!hash) {
         addToast('Please enter a SHA-256 hash to register.', 'warning');
@@ -65,7 +68,7 @@ export const HashRegistry = memo(({ searchQuery = '' }: { searchQuery?: string }
       return;
     }
 
-    if (!/^[a-fA-F0-9]{64}$/.test(hash)) {
+    if (!SHA256_REGEX.test(hash)) {
       addToast('Invalid SHA-256 hash format.', 'error');
       shake();
       return;
@@ -129,7 +132,7 @@ export const HashRegistry = memo(({ searchQuery = '' }: { searchQuery?: string }
     animate: { opacity: 1, y: 0, transition: { duration: 0.5 } },
   };
 
-  const isHashValid = /^[a-fA-F0-9]{64}$/.test(hash);
+  const isHashValid = SHA256_REGEX.test(hash);
 
   return (
     <motion.section
@@ -183,7 +186,7 @@ export const HashRegistry = memo(({ searchQuery = '' }: { searchQuery?: string }
               <Share2 size={16} strokeWidth={1.5} />
             </Button>
           </Tooltip>
-          <Tooltip 
+          <Tooltip
             content={
               <div className="flex flex-col gap-1 p-1">
                 <div className="flex-between gap-4">
@@ -254,7 +257,7 @@ export const HashRegistry = memo(({ searchQuery = '' }: { searchQuery?: string }
                 onKeyDown={handleKeyDown}
                 maxLength={64}
                 className={twMerge(
-                  "input font-mono transition-all duration-200", 
+                  "input font-mono transition-all duration-200",
                   isSubmitting && "opacity-50",
                   hash.length > 0 && isHashValid && "border-success/30 bg-success/5",
                   hash.length > 0 && !isHashValid && "border-destructive/30 bg-destructive/5"
@@ -283,7 +286,7 @@ export const HashRegistry = memo(({ searchQuery = '' }: { searchQuery?: string }
 
         {isSubmitting && (
           <div className="absolute inset-0 z-10 flex-center bg-background/20 backdrop-blur-[1px] rounded-2xl pointer-events-none">
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               className="px-4 py-2 bg-primary text-white text-xs font-bold rounded-full shadow-lg"
@@ -303,8 +306,8 @@ export const HashRegistry = memo(({ searchQuery = '' }: { searchQuery?: string }
         ariaBusy={isSubmitting}
       />
 
-      <RecentActivity 
-        activities={history.filter(a => a.type === 'hash')} 
+      <RecentActivity
+        activities={history.filter(a => a.type === 'hash')}
         className="mt-6 pt-6 border-t border-white/5"
       />
 
